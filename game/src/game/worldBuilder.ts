@@ -738,8 +738,8 @@ export function buildWorld(
   addCandle(17.4, 0, 12.8, 0.2, 1.0);
 
   // East Annex — portraits & candle sconces
-  addPortrait(18.02, 2.2, 10.6, Math.PI, 0.72, 0.95, tex.portraitNormal, true);
-  addPortrait(18.02, 2.2, -9.2, Math.PI, 0.68, 0.8, tex.cultPhoto, false);
+  addPortrait(18.02, 2.2, 10.6, Math.PI / 2, 0.72, 0.95, tex.portraitNormal, true);
+  addPortrait(18.02, 2.2, -9.2, Math.PI / 2, 0.68, 0.8, tex.cultPhoto, false);
   addCandle(19.2, 0, 11.6, 0.18, 1);
   addCandle(19.2, 0, -9.6, 0.18, 1);
   addCandle(23.0, 0, 5.4, 0.16, 1);
