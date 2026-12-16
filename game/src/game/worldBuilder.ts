@@ -717,7 +717,7 @@ export function buildWorld(
     group.add(gr);
   }
   // East Annex hallway runner
-  const annexRunner = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 6.0), runnerMat);
+  const annexRunner = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 3.4), runnerMat);
   annexRunner.rotation.x = -Math.PI / 2;
   annexRunner.position.set(21.0, 0.015, 0);
   group.add(annexRunner);
@@ -737,18 +737,18 @@ export function buildWorld(
   group.add(clr);
 
   // Gallery wall portraits & eerie flickering hallway candles
-  addPortrait(-14.98, 2.2, 3.6, -Math.PI / 2, 0.85, 1.12, tex.portraitNormal, true);
-  addPortrait(-14.98, 2.2, -3.5, -Math.PI / 2, 0.78, 0.62, tex.cultPhoto, false);
-  addPortrait(14.98, 2.2, 3.6, Math.PI / 2, 0.85, 1.12, tex.portraitNormal, true);
-  addPortrait(14.98, 2.2, -3.5, Math.PI / 2, 0.78, 0.62, tex.cultPhoto, false);
+  addPortrait(-14.62, 2.2, 3.6, Math.PI / 2, 0.85, 1.12, tex.portraitNormal, true);
+  addPortrait(-14.62, 2.2, -3.5, Math.PI / 2, 0.78, 0.62, tex.cultPhoto, false);
+  addPortrait(14.62, 2.2, 3.6, -Math.PI / 2, 0.85, 1.12, tex.portraitNormal, true);
+  addPortrait(14.62, 2.2, -3.5, -Math.PI / 2, 0.78, 0.62, tex.cultPhoto, false);
   addCandle(-17.4, 0, -11.4, 0.22, 1.1);
   addCandle(17.4, 0, -11.4, 0.22, 1.1);
   addCandle(-17.4, 0, 12.8, 0.2, 1.0);
   addCandle(17.4, 0, 12.8, 0.2, 1.0);
 
   // East Annex — portraits & candle sconces
-  addPortrait(18.02, 2.2, 10.6, Math.PI / 2, 0.72, 0.95, tex.portraitNormal, true);
-  addPortrait(18.02, 2.2, -9.2, Math.PI / 2, 0.68, 0.8, tex.cultPhoto, false);
+  addPortrait(18.18, 2.2, 10.6, Math.PI / 2, 0.72, 0.95, tex.portraitNormal, true);
+  addPortrait(18.18, 2.2, -9.2, Math.PI / 2, 0.68, 0.8, tex.cultPhoto, false);
   addCandle(19.2, 0, 11.6, 0.18, 1);
   addCandle(19.2, 0, -9.6, 0.18, 1);
   addCandle(23.0, 0, 5.4, 0.16, 1);
