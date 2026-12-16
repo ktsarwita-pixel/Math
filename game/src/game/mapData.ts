@@ -14,7 +14,7 @@ export const COURTYARD_WALL_HEIGHT = 2.85;
 // Expanded multi-hallway colonial Rumah Tua (36m × 42m, 6 interconnected corridors!)
 export const MAP_BOUNDS = {
   minX: -18.0,
-  maxX: 18.0,
+  maxX: 24.0,
   minZ: -28.0,
   maxZ: 14.0,
 };
@@ -46,7 +46,7 @@ export const ROOMS: RoomDef[] = [
     name: 'North Cloister',
     localName: 'Serambi Belakang',
     minX: -18.0,
-    maxX: 18.0,
+    maxX: 24.0,
     minZ: -14.0,
     maxZ: -10.8,
   },
@@ -85,6 +85,34 @@ export const ROOMS: RoomDef[] = [
     maxX: 18.0,
     minZ: -10.8,
     maxZ: 14.0,
+  },
+  // East annex wing (new: connecting hall, north chamber, south store room)
+  {
+    id: 'annex_hall',
+    name: 'Annex Hallway',
+    localName: 'Lorong Annex',
+    minX: 18.0,
+    maxX: 24.0,
+    minZ: -1.8,
+    maxZ: 1.8,
+  },
+  {
+    id: 'annex_n',
+    name: 'Annex Chamber',
+    localName: 'Ruang Annex',
+    minX: 18.0,
+    maxX: 24.0,
+    minZ: 1.8,
+    maxZ: 14.0,
+  },
+  {
+    id: 'annex_s',
+    name: 'Store Room',
+    localName: 'Gudang',
+    minX: 18.0,
+    maxX: 24.0,
+    minZ: -10.8,
+    maxZ: -1.8,
   },
   // 4 main wing rooms
   {
@@ -129,7 +157,7 @@ export const ROOMS: RoomDef[] = [
     name: 'Well Courtyard',
     localName: 'Halaman Sumur',
     minX: -18.0,
-    maxX: 18.0,
+    maxX: 24.0,
     minZ: -28.0,
     maxZ: -14.0,
     outdoor: true,
@@ -143,7 +171,7 @@ export const WALL_SPECS: WallSpec[] = [
     axis: 'x',
     fixed: 14.0,
     from: -18.0,
-    to: 18.0,
+    to: 24.0,
     height: CEILING_HEIGHT,
     thickness: WALL_THICKNESS,
     material: 'interior',
@@ -151,6 +179,7 @@ export const WALL_SPECS: WallSpec[] = [
       { kind: 'window', start: -17.1, end: -15.7, sill: 0.95, top: 2.95 },
       { kind: 'frontdoor', start: -1.45, end: 1.45, sill: 0, top: 3.0 },
       { kind: 'window', start: 15.7, end: 17.1, sill: 0.95, top: 2.95 },
+      { kind: 'window', start: 20.4, end: 22.6, sill: 0.95, top: 2.95 },
     ],
   },
   // North house wall bordering the wide rainy courtyard (3 courtyard doorways + 4 stormy windows)
@@ -159,7 +188,7 @@ export const WALL_SPECS: WallSpec[] = [
     axis: 'x',
     fixed: -14.0,
     from: -18.0,
-    to: 18.0,
+    to: 24.0,
     height: CEILING_HEIGHT,
     thickness: WALL_THICKNESS,
     material: 'interior',
@@ -171,6 +200,7 @@ export const WALL_SPECS: WallSpec[] = [
       { kind: 'window', start: 3.8, end: 6.2, sill: 0.95, top: 2.95 },
       { kind: 'door', start: 7.6, end: 10.2, sill: 0, top: 2.85 },
       { kind: 'window', start: 15.7, end: 17.1, sill: 0.95, top: 2.95 },
+      { kind: 'window', start: 20.4, end: 22.6, sill: 0.95, top: 2.95 },
     ],
   },
   // West exterior wall (West Gallery flanking windows)
@@ -193,7 +223,7 @@ export const WALL_SPECS: WallSpec[] = [
   {
     id: 'east_ext',
     axis: 'z',
-    fixed: 18.0,
+    fixed: 24.0,
     from: -14.0,
     to: 14.0,
     height: CEILING_HEIGHT,
@@ -203,6 +233,7 @@ export const WALL_SPECS: WallSpec[] = [
       { kind: 'window', start: -9.6, end: -6.4, sill: 0.95, top: 2.95 },
       { kind: 'window', start: -1.3, end: 1.3, sill: 0.95, top: 2.95 },
       { kind: 'window', start: 6.0, end: 9.2, sill: 0.95, top: 2.95 },
+      { kind: 'window', start: 11.0, end: 13.6, sill: 0.95, top: 2.95 },
     ],
   },
   // Grand Hall west wall (stops at -10.8 so North Cloister runs freely across!)
@@ -338,13 +369,58 @@ export const WALL_SPECS: WallSpec[] = [
     material: 'interior',
     openings: [{ kind: 'door', start: 7.6, end: 10.2, sill: 0, top: 2.85 }],
   },
+  // East annex boundaries (gallery side stays open; each room keeps a doorway)
+  {
+    id: 'annex_n_south',
+    axis: 'x',
+    fixed: 1.8,
+    from: 18.0,
+    to: 24.0,
+    height: CEILING_HEIGHT,
+    thickness: WALL_THICKNESS,
+    material: 'interior',
+    openings: [{ kind: 'door', start: 20.4, end: 22.6, sill: 0, top: 2.85 }],
+  },
+  {
+    id: 'annex_s_north',
+    axis: 'x',
+    fixed: -1.8,
+    from: 18.0,
+    to: 24.0,
+    height: CEILING_HEIGHT,
+    thickness: WALL_THICKNESS,
+    material: 'interior',
+    openings: [{ kind: 'door', start: 20.4, end: 22.6, sill: 0, top: 2.85 }],
+  },
+  {
+    id: 'annex_s_south',
+    axis: 'x',
+    fixed: -10.8,
+    from: 18.0,
+    to: 24.0,
+    height: CEILING_HEIGHT,
+    thickness: WALL_THICKNESS,
+    material: 'interior',
+    openings: [{ kind: 'door', start: 20.4, end: 22.6, sill: 0, top: 2.85 }],
+  },
+  {
+    id: 'cloister_east',
+    axis: 'z',
+    fixed: 24.0,
+    from: -14.0,
+    to: -10.8,
+    height: CEILING_HEIGHT,
+    thickness: WALL_THICKNESS,
+    material: 'interior',
+    openings: [],
+  },
   // Courtyard perimeter mossy brick walls
   {
     id: 'cy_north',
     axis: 'x',
     fixed: -28.0,
     from: -18.0,
-    to: 18.0,
+    to: 24.0,
     height: COURTYARD_WALL_HEIGHT,
     thickness: 0.36,
     material: 'courtyard',
@@ -364,7 +440,7 @@ export const WALL_SPECS: WallSpec[] = [
   {
     id: 'cy_east',
     axis: 'z',
-    fixed: 18.0,
+    fixed: 24.0,
     from: -28.0,
     to: -14.0,
     height: COURTYARD_WALL_HEIGHT,
@@ -414,6 +490,26 @@ export const RELICS: RelicDef[] = [
     y: 0.96,
     z: 3.8,
     color: '#e6c567',
+  },
+  {
+    id: 'mirror',
+    name: 'Cracked Mirror',
+    localName: 'Cermin Pecah',
+    roomId: 'annex_n',
+    x: 22.2,
+    y: 1.02,
+    z: 7.4,
+    color: '#c8d6e5',
+  },
+  {
+    id: 'diary',
+    name: 'Ledger of Names',
+    localName: 'Buku Nama',
+    roomId: 'annex_s',
+    x: 21.4,
+    y: 0.95,
+    z: -8.4,
+    color: '#b9a0d6',
   },
 ];
 
@@ -504,16 +600,40 @@ export const WARDROBES: WardrobeDef[] = [
     peekZ: -12.82,
   },
   {
-    id: 'w_courtyard',
-    x: 17.2,
-    z: -21.2,
+    id: 'w_annex_n',
+    x: 22.3,
+    z: 12.6,
+    yaw: 0,
+    facingX: 0,
+    facingZ: -1,
+    exitX: 22.3,
+    exitZ: 11.4,
+    peekX: 22.3,
+    peekZ: 13.22,
+  },
+  {
+    id: 'w_annex_s',
+    x: 22.3,
+    z: -3.5,
     yaw: Math.PI / 2,
     facingX: -1,
     facingZ: 0,
-    exitX: 16.0,
-    exitZ: -21.2,
-    peekX: 16.72,
-    peekZ: -21.2,
+    exitX: 21.1,
+    exitZ: -3.5,
+    peekX: 21.72,
+    peekZ: -3.5,
+  },
+  {
+    id: 'w_courtyard',
+    x: 21.6,
+    z: -17.8,
+    yaw: Math.PI / 2,
+    facingX: -1,
+    facingZ: 0,
+    exitX: 20.4,
+    exitZ: -17.8,
+    peekX: 21.22,
+    peekZ: -17.8,
     outdoor: true,
   },
 ];
@@ -617,6 +737,18 @@ export const PROP_COLLIDERS: BoxCollider[] = [
   makeBox('cy_grave_3', -7.8, -24.2, 0.92, 1.65),
   makeBox('cy_barrel', 16.5, -16.8, 0.78, 0.78),
 
+  // East Annex — north chamber
+  makeBox('annex_n_table', 21.6, 9.4, 1.6, 0.8),
+  makeBox('annex_n_chair', 22.9, 11.2, 0.9, 0.9),
+  makeBox('annex_n_mirror', 19.2, 10.4, 0.5, 1.5, true),
+  makeBox('annex_n_crib', 20.3, 3.4, 1.0, 1.6),
+
+  // East Annex — store room
+  makeBox('annex_s_shelf_n', 19.2, -8.9, 0.6, 2.2, true),
+  makeBox('annex_s_shelf_s', 22.9, -3.4, 0.6, 2.2, true),
+  makeBox('annex_s_crates', 19.4, -5.2, 1.2, 1.0),
+  makeBox('annex_s_barrel', 22.6, -8.9, 0.8, 0.8),
+
   // Wardrobes
   ...WARDROBES.map((w) => {
     const alongX = Math.abs(w.facingZ) > 0.5;
@@ -641,7 +773,7 @@ export const NAV_NODES: NavNode[] = [
   { id: 'cl_w2', x: -16.4, z: -12.4, neighbors: ['cl_w1', 'gw_n'] },
   { id: 'cl_w1', x: -8.9, z: -12.4, neighbors: ['cl_w2', 'hall_n', 'cl_nw_d', 'cl_cy_w'] },
   { id: 'cl_e1', x: 8.9, z: -12.4, neighbors: ['hall_n', 'cl_e2', 'cl_ne_d', 'cl_cy_e'] },
-  { id: 'cl_e2', x: 16.4, z: -12.4, neighbors: ['cl_e1', 'ge_n'] },
+  { id: 'cl_e2', x: 16.4, z: -12.4, neighbors: ['cl_e1', 'ge_n', 'cl_annex'] },
 
   // 3. West Cross Hallway
   { id: 'cw_d_hall', x: -3.0, z: 0, neighbors: ['hall_c', 'cw_c'] },
@@ -652,6 +784,7 @@ export const NAV_NODES: NavNode[] = [
   { id: 'ce_d_hall', x: 3.0, z: 0, neighbors: ['hall_c', 'ce_c'] },
   { id: 'ce_c', x: 8.9, z: 0, neighbors: ['ce_d_hall', 'ce_e', 'ce_n_d', 'ce_s_d'] },
   { id: 'ce_e', x: 16.4, z: 0, neighbors: ['ce_c', 'ge_n', 'ge_s'] },
+  { id: 'ce_annex', x: 21.0, z: 0, neighbors: ['ce_e', 'annex_n_door', 'annex_s_door'] },
 
   // 5. West Gallery Flanking Hallway
   { id: 'gw_n', x: -16.4, z: -6.3, neighbors: ['cl_w2', 'cw_w', 'gw_nw_d'] },
@@ -659,9 +792,21 @@ export const NAV_NODES: NavNode[] = [
   { id: 'gw_end', x: -16.4, z: 12.2, neighbors: ['gw_s'] },
 
   // 6. East Gallery Flanking Hallway
-  { id: 'ge_n', x: 16.4, z: -6.3, neighbors: ['cl_e2', 'ce_e', 'ge_ne_d'] },
-  { id: 'ge_s', x: 16.4, z: 7.6, neighbors: ['ce_e', 'ge_se_d', 'ge_end'] },
+  { id: 'ge_n', x: 16.4, z: -6.3, neighbors: ['cl_e2', 'ce_e', 'ge_ne_d', 'annex_sw_d'] },
+  { id: 'ge_s', x: 16.4, z: 7.6, neighbors: ['ce_e', 'ge_se_d', 'ge_end', 'annex_nw_d'] },
   { id: 'ge_end', x: 16.4, z: 12.2, neighbors: ['ge_s'] },
+
+  // East Annex — new wing (north chamber + south store room)
+  { id: 'annex_n_door', x: 21.5, z: 1.8, neighbors: ['ce_annex', 'annex_n_hall'] },
+  { id: 'annex_s_door', x: 21.5, z: -1.8, neighbors: ['ce_annex', 'annex_s_hall'] },
+  { id: 'annex_nw_d', x: 18.0, z: 7.6, neighbors: ['ge_s', 'annex_n_hall'] },
+  { id: 'annex_n_hall', x: 21.0, z: 7.6, neighbors: ['annex_n_door', 'annex_nw_d', 'annex_n_end'] },
+  { id: 'annex_n_end', x: 23.4, z: 7.6, neighbors: ['annex_n_hall'] },
+  { id: 'annex_sw_d', x: 18.0, z: -6.3, neighbors: ['ge_n', 'annex_s_hall'] },
+  { id: 'annex_s_hall', x: 21.0, z: -6.3, neighbors: ['annex_s_door', 'annex_sw_d', 'annex_s_e'] },
+  { id: 'annex_s_e', x: 23.4, z: -6.3, neighbors: ['annex_s_hall'] },
+  { id: 'annex_s_cloister_d', x: 21.5, z: -10.8, neighbors: ['cl_annex', 'annex_s_hall'] },
+  { id: 'cl_annex', x: 21.0, z: -12.4, neighbors: ['cl_e2', 'annex_s_cloister_d'] },
 
   // Doorway bridges
   { id: 'sw_d', x: -3.0, z: 7.6, neighbors: ['hall_ms', 'sw_c'] },
@@ -703,7 +848,8 @@ export const NAV_NODES: NavNode[] = [
   { id: 'cy_e', x: 4.2, z: -21.2, neighbors: ['cy_s', 'cy_n', 'cy_se', 'cy_ne'] },
   { id: 'cy_sw', x: -8.9, z: -16.6, neighbors: ['cy_s', 'cy_w', 'cl_cy_w'] },
   { id: 'cy_se', x: 8.9, z: -16.6, neighbors: ['cy_s', 'cy_e', 'cl_cy_e', 'cy_ne'] },
-  { id: 'cy_ne', x: 13.0, z: -21.6, neighbors: ['cy_se', 'cy_e'] },
+  { id: 'cy_ne', x: 13.0, z: -21.6, neighbors: ['cy_se', 'cy_e', 'cy_e2'] },
+  { id: 'cy_e2', x: 21.0, z: -21.2, neighbors: ['cy_ne', 'cy_n'] },
 ];
 
 export const NAV_MAP = new Map<string, NavNode>(NAV_NODES.map((n) => [n.id, n]));
@@ -716,6 +862,10 @@ export const PATROL_NODE_IDS = [
   'cl_e1',
   'cw_c',
   'ce_c',
+  'ce_annex',
+  'annex_n_hall',
+  'annex_s_hall',
+  'cl_annex',
   'gw_n',
   'gw_s',
   'ge_n',
@@ -726,6 +876,7 @@ export const PATROL_NODE_IDS = [
   'ne_c',
   'cy_s',
   'cy_e',
+  'cy_e2',
   'cy_sw',
 ];
 

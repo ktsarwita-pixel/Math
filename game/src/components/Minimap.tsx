@@ -77,11 +77,14 @@ export const Minimap: React.FC<MinimapProps> = ({
         />
         {/* Subtle highlight for the 6 interconnected hallways */}
         <rect x={-3.0} y={-10.8} width={6.0} height={24.8} fill="rgba(218, 184, 128, 0.08)" />
-        <rect x={-18.0} y={-14.0} width={36.0} height={3.2} fill="rgba(156, 186, 224, 0.08)" />
+        <rect x={-18.0} y={-14.0} width={42.0} height={3.2} fill="rgba(156, 186, 224, 0.08)" />
         <rect x={-14.8} y={-1.8} width={11.8} height={3.6} fill="rgba(218, 184, 128, 0.08)" />
         <rect x={3.0} y={-1.8} width={11.8} height={3.6} fill="rgba(218, 184, 128, 0.08)" />
+        <rect x={18.0} y={-1.8} width={6.0} height={3.6} fill="rgba(218, 184, 128, 0.08)" />
         <rect x={-18.0} y={-10.8} width={3.2} height={24.8} fill="rgba(218, 184, 128, 0.06)" />
         <rect x={14.8} y={-10.8} width={3.2} height={24.8} fill="rgba(218, 184, 128, 0.06)" />
+        <rect x={18.0} y={1.8} width={6.0} height={12.2} fill="rgba(218, 184, 128, 0.06)" />
+        <rect x={18.0} y={-10.8} width={6.0} height={9.0} fill="rgba(218, 184, 128, 0.06)" />
 
         {/* Walls & windows */}
         {MINIMAP_SEGMENTS.map((s, i) => (

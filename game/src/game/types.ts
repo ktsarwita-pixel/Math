@@ -11,7 +11,7 @@ export type CutsceneKind = 'intro' | 'caught' | 'escape';
 
 export type Difficulty = 'normal' | 'nightmare';
 
-export type RelicId = 'bell' | 'vinyl' | 'keris' | 'key';
+export type RelicId = 'bell' | 'vinyl' | 'keris' | 'key' | 'mirror' | 'diary';
 
 export type ObjectiveStage = 'relics' | 'well' | 'escape';
 

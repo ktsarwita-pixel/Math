@@ -251,12 +251,13 @@ export function buildWorld(
     return light;
   };
 
-  // Room & multi-hallway lights (4 balanced lights on mobile for smooth FPS across 36×42m mansion!)
+  // Room & multi-hallway lights (5 balanced lights on mobile for smooth FPS across 42×42m mansion!)
   let wellLight: THREE.PointLight;
   if (isMobile) {
     addRoomLight(0, 3.1, 0.0, 0xffa44e, 6.4, 26.0, 0.1, 2.8); // Grand Hall & Cross Halls
     addRoomLight(-14.5, 2.85, -1.5, 0xe8a862, 4.6, 19.0, 0.14, 3.5); // West Gallery & West Wing
     addRoomLight(14.5, 2.85, -1.5, 0xe2bc78, 4.6, 19.0, 0.14, 3.9); // East Gallery & East Wing
+    addRoomLight(21.0, 2.85, 0.0, 0xe2bc78, 4.4, 18.0, 0.14, 3.8); // East Annex wing
     wellLight = addRoomLight(WELL_POS.x, 2.8, WELL_POS.z, 0x7ab4e0, 7.2, 24.0, 0.12, 2.4); // Wide courtyard
   } else {
     addRoomLight(0, 3.1, 7.2, 0xffa652, 4.8, 16.0, 0.1, 2.8); // Grand Hall south
@@ -267,6 +268,8 @@ export function buildWorld(
     addRoomLight(6.5, 2.5, -7.2, 0xff7b42, 4.8, 15.0, 0.22, 4.8); // NE Cult Study
     addRoomLight(-16.4, 2.85, 0.0, 0xffaa58, 4.2, 16.0, 0.14, 3.2); // West Gallery
     addRoomLight(16.4, 2.85, 0.0, 0xe8b86a, 4.2, 16.0, 0.14, 3.4); // East Gallery
+    addRoomLight(21.0, 2.8, 7.4, 0xe0b06a, 4.4, 15.5, 0.14, 3.4); // East Annex chamber
+    addRoomLight(21.0, 2.6, -7.0, 0xe8b86a, 4.4, 15.0, 0.16, 3.6); // East Annex store
     addRoomLight(0, 2.95, -12.4, 0x8bb6df, 3.8, 18.0, 0.1, 2.5); // North Cloister
     wellLight = addRoomLight(WELL_POS.x, 2.8, WELL_POS.z, 0x7ab4e0, 6.4, 20.0, 0.12, 2.4);
     addRoomLight(-10.5, 3.0, -20.8, 0x7aa8d8, 4.4, 14.5, 0.08, 1.8); // Amena's grave
@@ -304,20 +307,25 @@ export function buildWorld(
 
   // Grand Hallway & North Cloister: vintage Dutch-Indies tegel checkerboard
   addFloor(-3.0, 3.0, -10.8, 14.0, tex.tegelFloor, 2.3, 0.52, tex.tegelBump);
-  addFloor(-18.0, 18.0, -14.0, -10.8, tex.tegelFloor, 2.3, 0.54, tex.tegelBump);
+  addFloor(-18.0, 24.0, -14.0, -10.8, tex.tegelFloor, 2.3, 0.54, tex.tegelBump);
   // West & East Cross Halls: warm checkered tegel corridors
   addFloor(-14.8, -3.0, -1.8, 1.8, tex.tegelFloor, 2.2, 0.54, tex.tegelBump);
   addFloor(3.0, 14.8, -1.8, 1.8, tex.tegelFloor, 2.2, 0.54, tex.tegelBump);
+  // East Annex connecting hall
+  addFloor(18.0, 24.0, -1.8, 1.8, tex.tegelFloor, 2.2, 0.54, tex.tegelBump);
   // West & East Flanking Galleries: long dark teak corridors
   addFloor(-18.0, -14.8, -10.8, 14.0, tex.woodFloor, 2.8, 0.64, tex.woodBump);
   addFloor(14.8, 18.0, -10.8, 14.0, tex.woodFloor, 2.8, 0.64, tex.woodBump);
+  // East Annex wing
+  addFloor(18.0, 24.0, 1.8, 14.0, tex.woodFloor, 2.8, 0.64, tex.woodBump);
+  addFloor(18.0, 24.0, -10.8, -1.8, tex.woodFloor, 3.0, 0.68, tex.woodBump);
   // Wing rooms
   addFloor(-14.8, -3.0, 1.8, 14.0, tex.tegelFloor, 2.5, 0.58, tex.tegelBump); // Parlor
   addFloor(-14.8, -3.0, -10.8, -1.8, tex.woodFloor, 3.0, 0.68, tex.woodBump); // Mother's Room
   addFloor(3.0, 14.8, -10.8, -1.8, tex.woodFloor, 3.0, 0.68, tex.woodBump); // Cult Study
   addFloor(3.0, 14.8, 1.8, 14.0, tex.kitchenTile, 2.2, 0.56); // Old Kitchen
   // Wide Rainy Courtyard: wet mossy flagstones
-  addFloor(-18.2, 18.2, -28.2, -14.0, tex.courtyardGround, 4.4, 0.36);
+  addFloor(-18.2, 24.2, -28.2, -14.0, tex.courtyardGround, 4.4, 0.36);
 
   // Exterior surrounding dark plantation ground
   const extGround = new THREE.Mesh(
@@ -330,21 +338,21 @@ export function buildWorld(
   extGround.position.set(0, -0.04, -6);
   group.add(extGround);
 
-  // Interior ceiling + dark colonial teak beams across full 36×28m roof
-  const ceilTex = tex.cloneRepeat(tex.ceiling, 9, 7);
+  // Interior ceiling + dark colonial teak beams across full 42×28m roof
+  const ceilTex = tex.cloneRepeat(tex.ceiling, 10.5, 7);
   const ceiling = new THREE.Mesh(
-    new THREE.PlaneGeometry(36.2, 28.2),
+    new THREE.PlaneGeometry(42.2, 28.2),
     isMobile
       ? new THREE.MeshLambertMaterial({ map: ceilTex })
       : new THREE.MeshStandardMaterial({ map: ceilTex, roughness: 0.9 })
   );
   ceiling.rotation.x = Math.PI / 2;
-  ceiling.position.set(0, CEILING_HEIGHT, 0);
+  ceiling.position.set(3.0, CEILING_HEIGHT, 0);
   group.add(ceiling);
 
   for (const bz of [-10.8, -6.3, -1.8, 1.8, 7.6, 11.2]) {
-    const beam = new THREE.Mesh(new THREE.BoxGeometry(36, 0.24, 0.26), trimMat);
-    beam.position.set(0, CEILING_HEIGHT - 0.12, bz);
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(42, 0.24, 0.26), trimMat);
+    beam.position.set(3.0, CEILING_HEIGHT - 0.12, bz);
     group.add(beam);
   }
 
@@ -1182,7 +1190,7 @@ export function buildWorld(
     roof.position.y = 2.75;
     wg.add(cross, rope, bucket, roof);
 
-    // Ritual seal ring around well (lights up when all 4 relics are held!)
+    // Ritual seal ring around well (lights up once every relic is held!)
     wellSealRing = new THREE.Mesh(
       new THREE.RingGeometry(1.15, 1.38, 28),
       new THREE.MeshBasicMaterial({
@@ -1402,7 +1410,7 @@ export function buildWorld(
     rippleMeshes.push({ mesh: rm, phase: Math.random(), speed: 1.0 + Math.random() * 0.8 });
   }
 
-  // ==================== 14. FOUR COLLECTIBLE CURSED RELICS ====================
+  // ==================== 14. COLLECTIBLE CURSED RELICS ====================
   for (const r of RELICS) {
     const rg = new THREE.Group();
     rg.position.set(r.x, r.y, r.z);
@@ -1481,6 +1489,40 @@ export function buildWorld(
       );
       blade.position.y = -0.095;
       rg.add(hilt, guard, blade);
+    } else if (r.id === 'mirror') {
+      // Antique hand mirror: tarnished silver frame, hairline crack across the glass
+      const frame = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.02, 6, 30), glowMat);
+      const glass = new THREE.Mesh(
+        new THREE.CircleGeometry(0.17, 30),
+        new THREE.MeshStandardMaterial({
+          color: 0xbfd6ea,
+          emissive: 0x4f6f96,
+          emissiveIntensity: 0.5,
+          roughness: 0.12,
+          metalness: 0.4,
+          side: THREE.DoubleSide,
+        })
+      );
+      glass.rotation.x = Math.PI / 2 - 0.14;
+      const crack = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.28, 0.012), glowMat);
+      crack.rotation.z = 0.45;
+      crack.position.set(0.02, 0.04, 0.03);
+      rg.add(frame, glass, crack);
+    } else if (r.id === 'diary') {
+      // Leather ledger of names, pages fanned and bound with waxed cord
+      const cover = new THREE.Mesh(
+        new THREE.BoxGeometry(0.3, 0.36, 0.05),
+        new THREE.MeshStandardMaterial({ color: 0x3a2418, roughness: 0.9 })
+      );
+      const pages = new THREE.Mesh(
+        new THREE.BoxGeometry(0.26, 0.3, 0.03),
+        new THREE.MeshStandardMaterial({ color: 0xc9bda4, roughness: 0.8 })
+      );
+      pages.rotation.z = -0.06;
+      pages.position.y = 0.02;
+      const cord = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.008, 4, 10), glowMat);
+      cord.position.set(-0.1, 0.0, 0.03);
+      rg.add(cover, pages, cord);
     } else {
       // Ornate gothic casket key with skull-ring bow & cross-ward teeth
       const bow = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.018, 7, 14), glowMat);

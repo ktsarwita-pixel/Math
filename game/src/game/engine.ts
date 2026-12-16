@@ -400,7 +400,10 @@ export class HorrorGameEngine {
     this.camera.updateProjectionMatrix();
     this.camera.position.set(this.px, this.py, this.pz);
     this.camera.rotation.set(this.pitch, this.yaw, 0);
-    this.showToast('Temukan 4 relik bertakut. Sembunyi di dalam lemari saat lonceng berbunyi.', 4.4);
+    this.showToast(
+      `Temukan ${RELICS.length} relik bertakut. Sembunyi di dalam lemari saat lonceng berbunyi.`,
+      4.4
+    );
     if (!this.isMobile) {
       this.requestPointerLockSafe();
     }
@@ -527,7 +530,7 @@ export class HorrorGameEngine {
       ],
       [
         { t0: 0.25, t1: 2.9, text: '1981 — Rumah Ibu. Ditinggal selama 20 tahun. Malam ini, loncengnya berbunyi kembali.' },
-        { t0: 3.35, t1: 6.25, text: 'Amena menunggu di dalam. Temukan 4 relik… menyembunyi ketika kau mendengar lonceng.' },
+        { t0: 3.35, t1: 6.25, text: `Amena menunggu di dalam. Temukan ${RELICS.length} relik… menyembunyi ketika kau mendengar lonceng.` },
       ],
       () => this.beginPlay()
     );
@@ -802,15 +805,15 @@ export class HorrorGameEngine {
         this.triggerLightning(true);
         this.showToast(
           this.spectator
-            ? `${this.botName} sudah memungut 4 relik — menuju Sumur!`
-            : 'Empat relik sudah terkumpul! Lemparkan ke Sumur Halaman!',
+            ? `${this.botName} sudah memungut ${RELICS.length} relik — menuju Sumur!`
+            : 'Seluruh relik sudah terkumpul! Lemparkan ke Sumur Halaman!',
           4.5
         );
       } else {
         this.showToast(
           this.spectator
-            ? `${this.botName} memungut ${def.localName} (${this.collected.size}/4)`
-            : `${def.localName} (${this.collected.size}/4) — Amena mendengarnya...`,
+            ? `${this.botName} memungut ${def.localName} (${this.collected.size}/${RELICS.length})`
+            : `${def.localName} (${this.collected.size}/${RELICS.length}) — Amena mendengarnya...`,
           3.2
         );
       }
@@ -850,7 +853,7 @@ export class HorrorGameEngine {
     } else if (prompt.kind === 'well_locked') {
       this.audio.playWhisper(0.18, 0);
       this.showToast(
-        `Bawa keempat relik bertakut ke sini untuk menggugurkan ikrar Amena (${this.collected.size}/4).`,
+        `Bawa semua relik bertakut ke sini untuk menggugurkan ikrar Amena (${this.collected.size}/${RELICS.length}).`,
         3.0
       );
       this.emitHud();
@@ -1120,7 +1123,7 @@ export class HorrorGameEngine {
             kind: 'well',
             id: 'well',
             label: 'TUTUP SUMUR',
-            sublabel: 'Lepaskan keempat relik',
+            sublabel: 'Lepaskan semua relik bertakut',
             keyHint: 'E',
           };
         }
@@ -1128,7 +1131,7 @@ export class HorrorGameEngine {
           kind: 'well_locked',
           id: 'well',
           label: 'SUMUR BERTTAKUT',
-          sublabel: `${this.collected.size}/4 Relik`,
+          sublabel: `${this.collected.size}/${RELICS.length} Relik`,
           keyHint: 'E',
         };
       }
@@ -1150,7 +1153,7 @@ export class HorrorGameEngine {
         kind: 'door_locked',
         id: 'frontdoor',
         label: 'PINTU TERKUNCI',
-        sublabel: this.stage === 'well' ? 'Tutup Sumur dulu' : `${this.collected.size}/4 Relik`,
+        sublabel: this.stage === 'well' ? 'Tutup Sumur dulu' : `${this.collected.size}/${RELICS.length} Relik`,
         keyHint: 'E',
       };
     }
