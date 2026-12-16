@@ -716,17 +716,19 @@ export function buildWorld(
     gr.position.set(gx, 0.015, 0.8);
     group.add(gr);
   }
-  // East Annex hallway runner
-  const annexRunner = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 3.4), runnerMat);
+  // East Annex hallway runner — stops behind the door threshold planks (they
+  // span z 1.6…2.0 and −2.0…−1.6), so the carpet edge never lies coplanar with
+  // the threshold it crosses.
+  const annexRunner = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.9), runnerMat);
   annexRunner.rotation.x = -Math.PI / 2;
   annexRunner.position.set(21.0, 0.015, 0);
   group.add(annexRunner);
-  // East Annex runners
-  const annexNRunner = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 12.2), runnerMat);
+  // East Annex runners — same inset from the north/south thresholds
+  const annexNRunner = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 11.8), runnerMat);
   annexNRunner.rotation.x = -Math.PI / 2;
-  annexNRunner.position.set(21.0, 0.015, 7.9);
+  annexNRunner.position.set(21.0, 0.015, 8.0);
   group.add(annexNRunner);
-  const annexSRunner = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 9.0), runnerMat);
+  const annexSRunner = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 8.4), runnerMat);
   annexSRunner.rotation.x = -Math.PI / 2;
   annexSRunner.position.set(21.0, 0.015, -6.3);
   group.add(annexSRunner);
@@ -1375,7 +1377,10 @@ export function buildWorld(
     moonHalo.scale.set(18, 18, 1);
     group.add(moonHalo);
 
-    // Exterior spooky tropical plantation silhouettes
+    // Exterior spooky tropical plantation silhouettes.
+    // The two east trees that used to stand at (21.2, ±7.8) were removed: the
+    // annex rooms were built over their footprints, leaving a 1.1 m trunk
+    // rising through the floor and through the 4 m ceiling of each new room.
     const trunkMat = new THREE.MeshStandardMaterial({ color: 0x171c15, roughness: 0.95 });
     const leafMat = new THREE.MeshStandardMaterial({
       color: 0x1a281a,
@@ -1392,8 +1397,6 @@ export function buildWorld(
       [21.5, -21.5, 1.25],
       [-21.2, -7.8, 1.1],
       [-21.2, 6.8, 1.15],
-      [21.2, -7.8, 1.1],
-      [21.2, 6.8, 1.15],
     ];
     for (const [tx, tz, sc] of treeCoords) {
       const tg = new THREE.Group();
