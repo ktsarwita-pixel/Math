@@ -721,6 +721,15 @@ export function buildWorld(
   annexRunner.rotation.x = -Math.PI / 2;
   annexRunner.position.set(21.0, 0.015, 0);
   group.add(annexRunner);
+  // East Annex runners
+  const annexNRunner = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 12.2), runnerMat);
+  annexNRunner.rotation.x = -Math.PI / 2;
+  annexNRunner.position.set(21.0, 0.015, 7.9);
+  group.add(annexNRunner);
+  const annexSRunner = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 9.0), runnerMat);
+  annexSRunner.rotation.x = -Math.PI / 2;
+  annexSRunner.position.set(21.0, 0.015, -6.3);
+  group.add(annexSRunner);
   // North Cloister runner
   const clr = new THREE.Mesh(new THREE.PlaneGeometry(31.0, 1.4), runnerMat);
   clr.rotation.x = -Math.PI / 2;
@@ -763,6 +772,79 @@ export function buildWorld(
     return tg;
   };
 
+  // East Annex — north chamber furniture
+  addTable(21.6, 9.4, 1.6, 0.8, 0.75);
+  {
+    const chair = new THREE.Group();
+    chair.position.set(22.9, 0, 11.2);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.12, 0.46), woodMat);
+    seat.position.y = 0.46;
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.5, 0.12), woodMat);
+    back.position.set(0, 0.72, -0.18);
+    chair.add(seat, back);
+    group.add(chair);
+  }
+  {
+    const cheval = new THREE.Group();
+    cheval.position.set(19.2, 0, 10.4);
+    cheval.rotation.y = Math.PI / 2;
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.1, 0.05), trimMat);
+    frame.position.y = 0.55;
+    const glass = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.32, 0.9),
+      new THREE.MeshStandardMaterial({ color: 0xbfd6ea, metalness: 0.5, roughness: 0.15, side: THREE.DoubleSide })
+    );
+    glass.position.set(0, 0.55, 0.03);
+    cheval.add(frame, glass);
+    group.add(cheval);
+  }
+  {
+    const crib = new THREE.Group();
+    crib.position.set(20.3, 0, 3.4);
+    const base = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.35, 1.5), woodMat);
+    base.position.y = 0.18;
+    for (let i = 0; i < 6; i++) {
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.62, 1.5), woodMat);
+      slat.position.set(-0.4 + i * 0.16, 0.62, 0);
+      crib.add(slat);
+    }
+    crib.add(base);
+    group.add(crib);
+  }
+  // East Annex — store room contents
+  for (const [sx, sz] of [[19.2, -8.9], [22.9, -3.4]]) {
+    const shelf = new THREE.Group();
+    shelf.position.set(sx, 0, sz);
+    for (let i = 0; i < 3; i++) {
+      const board = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.06, 2.0), woodMat);
+      board.position.set(0, 0.35 + i * 0.34, 0);
+      shelf.add(board);
+    }
+    for (const pz of [-0.95, 0.95]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.35, 0.06), woodMat);
+      post.position.set(0, 0.67, pz);
+      shelf.add(post);
+    }
+    group.add(shelf);
+  }
+  {
+    const crates = new THREE.Group();
+    crates.position.set(19.4, 0, -5.2);
+    const crateGeo = new THREE.BoxGeometry(0.55, 0.4, 0.45);
+    const a = new THREE.Mesh(crateGeo, woodMat);
+    a.position.set(-0.28, 0.2, 0);
+    const b = new THREE.Mesh(crateGeo, woodMat);
+    b.position.set(0.28, 0.2, 0);
+    const c = new THREE.Mesh(crateGeo, woodMat);
+    c.position.set(0, 0.62, 0);
+    crates.add(a, b, c);
+    group.add(crates);
+  }
+  {
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.72, 12), woodMat);
+    barrel.position.set(22.6, 0.36, -8.9);
+    group.add(barrel);
+  }
   addTable(-2.48, 3.6, 0.6, 1.9, 0.84);
   addKeroseneLamp(-2.46, 0.84, 4.0);
   addCandle(-2.44, 0.84, 3.0, 0.16);
