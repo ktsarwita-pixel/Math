@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #06080b;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: "Crimson Text", Georgia, "Times New Roman", serif;
+  }
+}
+
+.font-display {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+}
+
+.font-serif-body {
+  font-family: "Crimson Text", Georgia, "Times New Roman", serif;
+}
+
+.game-touch-lock {
+  touch-action: none;
+}
+
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+}
+
+.safe-left {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+}
+
+.safe-right {
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 1.5%); }
+  40% { transform: translate(1.5%, -2%); }
+  60% { transform: translate(-1.5%, -1%); }
+  80% { transform: translate(2%, 1%); }
+}
+
+.film-grain {
+  background-image: radial-gradient(rgba(255, 245, 230, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 0);
+  background-size: 4px 4px, 6px 6px;
+  background-position: 0 0, 2px 3px;
+  /* Static texture overlay avoids continuous GPU recompositing over WebGL */
+}
+
+@keyframes titleFlicker {
+  0%, 92%, 95%, 100% { opacity: 1; text-shadow: 0 0 28px rgba(180, 36, 28, 0.42), 0 4px 20px rgba(0, 0, 0, 0.95); }
+  93% { opacity: 0.78; text-shadow: 0 0 12px rgba(180, 36, 28, 0.2), 0 4px 20px rgba(0, 0, 0, 0.95); }
+  94% { opacity: 0.96; }
+  96% { opacity: 0.84; }
+}
+
+.title-flicker {
+  animation: titleFlicker 7s infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.94); opacity: 0.85; }
+  50% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(0.94); opacity: 0.85; }
+}
+
+.pulse-interact {
+  animation: pulseRing 1.6s ease-in-out infinite;
+}
+
+@keyframes scareShake {
+  0% { transform: translate(0, 0) scale(1.02); }
+  20% { transform: translate(-6px, 4px) scale(1.04); }
+  40% { transform: translate(7px, -5px) scale(1.03); }
+  60% { transform: translate(-5px, -6px) scale(1.05); }
+  80% { transform: translate(6px, 5px) scale(1.03); }
+  100% { transform: translate(0, 0) scale(1.02); }
+}
+
+.scare-shake {
+  animation: scareShake 0.065s linear infinite;
+  will-change: transform;
+}
+
+@keyframes fadeInSlow {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-slow {
+  animation: fadeInSlow 0.9s ease-out forwards;
+}
+
+@keyframes letterboxIn {
+  from { height: 0; }
+  to { height: 11vh; }
+}
+
+.letterbox-bar {
+  animation: letterboxIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: height;
+}
+
+.wardrobe-slats {
+  background:
+    linear-gradient(90deg, rgba(4, 2, 1, 0.98) 0%, rgba(10, 6, 4, 0.96) 13%, transparent 15%, transparent 48%, rgba(8, 5, 3, 0.97) 49%, rgba(8, 5, 3, 0.97) 51%, transparent 52%, transparent 85%, rgba(10, 6, 4, 0.96) 87%, rgba(4, 2, 1, 0.98) 100%),
+    repeating-linear-gradient(
+      180deg,
+      rgba(7, 4, 2, 0.96) 0px,
+      rgba(16, 10, 6, 0.94) 22px,
+      rgba(0, 0, 0, 0.08) 24px,
+      rgba(0, 0, 0, 0.04) 40px,
+      rgba(7, 4, 2, 0.96) 42px
+    );
+}
