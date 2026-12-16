@@ -622,39 +622,45 @@ export const WARDROBES: WardrobeDef[] = [
     peekZ: -12.82,
   },
   {
+    // Butted against the annex's west wall (same 0.17 m wall gap as the other
+    // wardrobes) instead of standing free in the middle of the chamber.
     id: 'w_annex_n',
-    x: 22.3,
+    x: 18.7,
     z: 12.6,
-    yaw: 0,
-    facingX: 0,
-    facingZ: -1,
-    exitX: 22.3,
-    exitZ: 11.4,
-    peekX: 22.3,
-    peekZ: 13.22,
+    yaw: -Math.PI / 2,
+    facingX: 1,
+    facingZ: 0,
+    exitX: 20.29,
+    exitZ: 12.6,
+    peekX: 19.18,
+    peekZ: 12.6,
   },
   {
+    // Door faces into the room (+X) while the 0.78 m carcass depth sits
+    // against the west wall.
     id: 'w_annex_s',
-    x: 22.3,
+    x: 18.7,
     z: -3.5,
-    yaw: Math.PI / 2,
-    facingX: -1,
+    yaw: -Math.PI / 2,
+    facingX: 1,
     facingZ: 0,
-    exitX: 21.1,
+    exitX: 20.29,
     exitZ: -3.5,
-    peekX: 21.72,
+    peekX: 19.18,
     peekZ: -3.5,
   },
   {
+    // Slid against the courtyard's east wall; it used to stand 1.8 m clear of
+    // every wall in the middle of the rain.
     id: 'w_courtyard',
-    x: 21.6,
+    x: 23.26,
     z: -17.8,
     yaw: Math.PI / 2,
     facingX: -1,
     facingZ: 0,
-    exitX: 20.4,
+    exitX: 22.06,
     exitZ: -17.8,
-    peekX: 21.22,
+    peekX: 22.78,
     peekZ: -17.8,
     outdoor: true,
   },
@@ -731,7 +737,7 @@ export const PROP_COLLIDERS: BoxCollider[] = [
   // SW Parlor
   makeBox('parlor_gramo', GRAMOPHONE_POS.x, GRAMOPHONE_POS.z, 0.96, 0.96),
   makeBox('parlor_sofa', -13.6, 10.6, 1.0, 2.4),
-  makeBox('parlor_coffee', -11.5, 10.6, 0.88, 1.4),
+  makeBox('parlor_coffee', -12.2, 10.6, 0.88, 1.4),
   makeBox('parlor_chair', -5.4, 11.8, 0.98, 0.98),
   makeBox('parlor_cabinet', -3.72, 3.8, 0.62, 1.5),
 
@@ -761,7 +767,7 @@ export const PROP_COLLIDERS: BoxCollider[] = [
 
   // East Annex — north chamber
   makeBox('annex_n_table', 21.6, 9.4, 1.6, 0.8),
-  makeBox('annex_n_chair', 22.9, 11.2, 0.9, 0.9),
+  makeBox('annex_n_chair', 22.9, 10.25, 0.9, 0.9),
   makeBox('annex_n_mirror', 19.2, 10.4, 0.5, 1.5, true),
   makeBox('annex_n_crib', 20.3, 3.4, 1.0, 1.6),
 

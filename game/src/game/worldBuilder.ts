@@ -778,7 +778,14 @@ export function buildWorld(
   addTable(21.6, 9.4, 1.6, 0.8, 0.75);
   {
     const chair = new THREE.Group();
-    chair.position.set(22.9, 0, 11.2);
+    // Tucked under the table's near edge (table ends at z = 9.8).
+    chair.position.set(22.9, 0, 10.25);
+    const legGeo = new THREE.BoxGeometry(0.06, 0.4, 0.06);
+    for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const leg = new THREE.Mesh(legGeo, woodMat);
+      leg.position.set(sx * 0.18, 0.2, sz * 0.18);
+      chair.add(leg);
+    }
     const seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.12, 0.46), woodMat);
     seat.position.y = 0.46;
     const back = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.5, 0.12), woodMat);
@@ -787,9 +794,20 @@ export function buildWorld(
     group.add(chair);
   }
   {
+    // Full-length cheval mirror: the frame used to hang on nothing. Two
+    // tapered side stiles now carry it from the floor, plus a stretcher.
     const cheval = new THREE.Group();
     cheval.position.set(19.2, 0, 10.4);
     cheval.rotation.y = Math.PI / 2;
+    const stileGeo = new THREE.BoxGeometry(0.06, 1.1, 0.06);
+    for (const sx of [-1, 1]) {
+      const stile = new THREE.Mesh(stileGeo, woodMat);
+      stile.position.set(sx * 0.25, 0.55, 0);
+      cheval.add(stile);
+    }
+    const stretcher = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.05, 0.05), woodMat);
+    stretcher.position.set(0, 0.28, 0);
+    cheval.add(stretcher);
     const frame = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.1, 0.05), trimMat);
     frame.position.y = 0.55;
     const glass = new THREE.Mesh(
@@ -926,8 +944,8 @@ export function buildWorld(
     group.add(sofa);
 
     // Coffee table + kerosene lamp
-    addTable(-11.5, 10.6, 0.84, 1.35, 0.48);
-    addKeroseneLamp(-11.5, 0.48, 10.6);
+    addTable(-12.2, 10.6, 0.84, 1.35, 0.48);
+    addKeroseneLamp(-12.2, 0.48, 10.6);
 
     // Armchair
     const chair = new THREE.Group();
@@ -1035,7 +1053,8 @@ export function buildWorld(
 
     // Self-rocking wooden rocking chair!
     rockingChair = new THREE.Group();
-    rockingChair.position.set(-5.2, 0.08, -3.4);
+    // Rails must sit flat on the floor; the 0.08 lift made the whole chair hover.
+    rockingChair.position.set(-5.2, 0, -3.4);
     rockingChair.rotation.y = -0.5;
     const rSeat = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.06, 0.6), woodMat);
     rSeat.position.y = 0.42;
@@ -1044,7 +1063,9 @@ export function buildWorld(
     rBack.rotation.x = -0.14;
     for (const sx of [-0.27, 0.27]) {
       const runnerRail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.94), trimMat);
-      runnerRail.position.set(sx, 0, 0);
+      // BoxGeometry is centred on the origin: +0.025 keeps the rail on top of
+      // the floor instead of half-sunk into it.
+      runnerRail.position.set(sx, 0.025, 0);
       const lf = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.42, 0.05), woodMat);
       lf.position.set(sx, 0.21, 0.22);
       const lb = lf.clone();
